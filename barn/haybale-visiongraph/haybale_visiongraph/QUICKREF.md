@@ -11,6 +11,21 @@
 - `haybale-visiongraph:node:ViewFrameNode` — View Frame — Displays information about frames with live preview  _tags: rgb, ir, frame, camera, display, preview, video, stream_
 - `haybale-visiongraph:node:WebCameraNode` — Web Camera — Starts a webcam stream and emits frame callbacks  _tags: webcam, camera, video, capture, stream_
 
+## catalog
+- `haybale-visiongraph:catalog:deimv2_hgnetv2_n_coco` — DEIMv2-N (COCO) — DEIMv2-N (COCO), as packaged in the visiongraph model repository.
+- `haybale-visiongraph:catalog:deimv2_hgnetv2_pico_coco` — DEIMv2-Pico (COCO) — DEIMv2-Pico (COCO), as packaged in the visiongraph model repository.
+- `haybale-visiongraph:catalog:instance-segmentation-security-0002-fp32` — Mask R-CNN ResNet50 (FP32) — Mask R-CNN ResNet50 (FP32), as packaged in the visiongraph model repository.
+- `haybale-visiongraph:catalog:movenet-multipose-256x320-fp32` — MoveNet MultiPose — MoveNet MultiPose, as packaged in the visiongraph model repository.
+- `haybale-visiongraph:catalog:pose_landmarker_full` — MediaPipe Pose (Full) — MediaPipe Pose (Full), as packaged in the visiongraph model repository.
+- `haybale-visiongraph:catalog:pose_landmarker_heavy` — MediaPipe Pose (Heavy) — MediaPipe Pose (Heavy), as packaged in the visiongraph model repository.
+- `haybale-visiongraph:catalog:pose_landmarker_lite` — MediaPipe Pose (Lite) — MediaPipe Pose (Lite), as packaged in the visiongraph model repository.
+- `haybale-visiongraph:catalog:ssdlite_mobilenet_v2_fp32` — SSDLite MobileNetV2 — SSDLite MobileNetV2, as packaged in the visiongraph model repository.
+- `haybale-visiongraph:catalog:yolov8m` — YOLOv8-M (COCO) — YOLOv8-M (COCO), as packaged in the visiongraph model repository.
+- `haybale-visiongraph:catalog:yolov8n` — YOLOv8-N (COCO) — YOLOv8-N (COCO), as packaged in the visiongraph model repository.
+- `haybale-visiongraph:catalog:yolov8n-seg` — YOLOv8-Seg-N (COCO) — YOLOv8-Seg-N (COCO), as packaged in the visiongraph model repository.
+- `haybale-visiongraph:catalog:yolov8s` — YOLOv8-S (COCO) — YOLOv8-S (COCO), as packaged in the visiongraph model repository.
+- `haybale-visiongraph:catalog:yolov8s-seg` — YOLOv8-Seg-S (COCO) — YOLOv8-Seg-S (COCO), as packaged in the visiongraph model repository.
+
 ## type
 - `haybale-visiongraph:type:DETECTION_RESULT` — Detection Result — Object detections: bounding box, class, score (and tracking id)
 - `haybale-visiongraph:type:LANDMARK_RESULT` — Landmark Result — Landmark detections: a detection plus a set of landmark points

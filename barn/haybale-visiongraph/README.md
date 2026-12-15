@@ -28,6 +28,21 @@ Visiongraph is a computer-vision pipeline library designed to simplify the proto
 - **View Frame** — Displays information about frames with live preview
 - **Web Camera** — Starts a webcam stream and emits frame callbacks
 
+## Catalogs
+- **DEIMv2-N (COCO)** — DEIMv2-N (COCO), as packaged in the visiongraph model repository.
+- **DEIMv2-Pico (COCO)** — DEIMv2-Pico (COCO), as packaged in the visiongraph model repository.
+- **Mask R-CNN ResNet50 (FP32)** — Mask R-CNN ResNet50 (FP32), as packaged in the visiongraph model repository.
+- **MediaPipe Pose (Full)** — MediaPipe Pose (Full), as packaged in the visiongraph model repository.
+- **MediaPipe Pose (Heavy)** — MediaPipe Pose (Heavy), as packaged in the visiongraph model repository.
+- **MediaPipe Pose (Lite)** — MediaPipe Pose (Lite), as packaged in the visiongraph model repository.
+- **MoveNet MultiPose** — MoveNet MultiPose, as packaged in the visiongraph model repository.
+- **SSDLite MobileNetV2** — SSDLite MobileNetV2, as packaged in the visiongraph model repository.
+- **YOLOv8-M (COCO)** — YOLOv8-M (COCO), as packaged in the visiongraph model repository.
+- **YOLOv8-N (COCO)** — YOLOv8-N (COCO), as packaged in the visiongraph model repository.
+- **YOLOv8-S (COCO)** — YOLOv8-S (COCO), as packaged in the visiongraph model repository.
+- **YOLOv8-Seg-N (COCO)** — YOLOv8-Seg-N (COCO), as packaged in the visiongraph model repository.
+- **YOLOv8-Seg-S (COCO)** — YOLOv8-Seg-S (COCO), as packaged in the visiongraph model repository.
+
 ## Types
 - **Detection Result** — Object detections: bounding box, class, score (and tracking id)
 - **Landmark Result** — Landmark detections: a detection plus a set of landmark points

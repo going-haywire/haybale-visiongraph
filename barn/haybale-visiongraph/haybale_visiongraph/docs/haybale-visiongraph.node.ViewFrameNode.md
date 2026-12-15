@@ -1,24 +1,6 @@
 # View Frame
 
-`haybale-visiongraph:node:ViewFrameNode` · kind: node
-
 Displays information about frames with live preview
-
-## Ports
-
-| id | direction | type | description |
-|---|---|---|---|
-| `execute` | inlet | `haywire-core:type:EXEC` | Signal for controlling execution flow between nodes |
-| `frame` | inlet | `haybale-image:type:RGB_IMAGE` | A three-channel picture. |
-| `info_display` | config | `haywire-core:type:STRING` | Text data |
-| `frame_ready` | outlet | `haywire-core:type:EXEC` | Signal for controlling execution flow between nodes |
-| `frame_pass` | outlet | `haybale-image:type:RGB_IMAGE` | A three-channel picture. |
-| `timestamp` | outlet | `haywire-core:type:FLOAT` | Decimal number |
-| `frame_number` | outlet | `haywire-core:type:INT` | Whole number |
-| `width` | outlet | `haywire-core:type:INT` | Whole number |
-| `height` | outlet | `haywire-core:type:INT` | Whole number |
-
-## Notes
 
 Displays frame information and live preview.
 
@@ -34,3 +16,25 @@ Outputs:
     frame_number: Sequential frame number
     width: Frame width
     height: Frame height
+
+## Inlets
+
+- **Analyze Frame** · `EXEC` — Signal for controlling execution flow between nodes
+- **Frame** · `RGB_IMAGE` — A three-channel picture.
+
+## Config
+
+- **Frame Info** · `STRING` — Text data
+
+## Outlets
+
+- **Frame Ready** · `EXEC` — Signal for controlling execution flow between nodes
+- **Frame Pass** · `RGB_IMAGE` — A three-channel picture.
+- **Timestamp (s)** · `FLOAT` — Decimal number
+- **Frame Number** · `INT` — Whole number
+- **Width** · `INT` — Whole number
+- **Height** · `INT` — Whole number
+
+## Reference
+
+- Ports: `execute` (`haywire-core:type:EXEC`), `frame` (`haybale-image:type:RGB_IMAGE`), `info_display` (`haywire-core:type:STRING`), `frame_ready` (`haywire-core:type:EXEC`), `frame_pass` (`haybale-image:type:RGB_IMAGE`), `timestamp` (`haywire-core:type:FLOAT`), `frame_number` (`haywire-core:type:INT`), `width` (`haywire-core:type:INT`), `height` (`haywire-core:type:INT`)
