@@ -1,43 +1,6 @@
 # Tracker
 
-`haybale-visiongraph:node:TrackerNode` · kind: node
-
 Assign stable tracking ids to detections across frames
-
-## Ports
-
-| id | direction | type | description |
-|---|---|---|---|
-| `execute` | inlet | `haywire-core:type:EXEC` | Signal for controlling execution flow between nodes |
-| `result` | inlet | `haybale-visiongraph:type:DETECTION_RESULT` | Object detections: bounding box, class, score (and tracking id) |
-| `status` | config | `haywire-core:type:STRING` | Text data |
-| `choice.backend` | config | `haywire-core:type:CHOICES` | Which tracker implementation to use. Changing this rebuilds the tracker. |
-| `choice.result_type` | config | `haywire-core:type:CHOICES` | Which result subtype the inlet and outlet carry. Changing this retypes both ports. |
-| `tracked_ready` | outlet | `haywire-core:type:EXEC` | Signal for controlling execution flow between nodes |
-| `tracked` | outlet | `haybale-visiongraph:type:DETECTION_RESULT` | Object detections: bounding box, class, score (and tracking id) |
-
-## Settings
-
-| name | bag | default | description |
-|---|---|---|---|
-| `backend` | choice | `'Flate'` | Which tracker implementation to use. Changing this rebuilds the tracker. |
-| `result_type` | choice | `'Detection'` | Which result subtype the inlet and outlet carry. Changing this retypes both ports. |
-| `max_cost` | flate | `0.5` | Largest distance still accepted as a match. |
-| `min_alive` | flate | `0` | Frames a track must survive before it is reported. |
-| `max_lost` | flate | `5` | Frames a track may go unseen before it is dropped. |
-| `include_stale` | flate | `False` | Also report tracks that were not matched this frame. |
-| `class_aware` | flate | `False` | Only match detections of the same class. |
-| `delta_time` | motpy | `0.1` | Kalman filter time step. Applied when the tracker is built. |
-| `min_iou` | motpy | `0.1` | Smallest overlap accepted as a match. Applied when the tracker is built. |
-| `multi_match_min_iou` | motpy | `1.0` | Above 1.0 disables multi-matching. Applied when the tracker is built. |
-| `min_steps_alive` | motpy | `-1` | Steps before a track is reported. None leaves it to motpy. |
-| `max_staleness_to_positive_ratio` | motpy | `3.0` | Applied when the tracker is built. |
-| `max_staleness` | motpy | `12.0` | Applied when the tracker is built. |
-| `use_predicted_bounding_box` | motpy | `False` | Report the Kalman prediction rather than the detection. |
-| `enabled` | centroid | `True` | When off, detections pass through untracked. |
-| `max_lost` | centroid | `0` | Frames a track may go unseen. Applied when the tracker is built. |
-
-## Notes
 
 Frame-to-frame tracker.
 
@@ -50,3 +13,43 @@ Inputs:
 Outputs:
     tracked_ready: Control flow out.
     tracked: The same results, stamped with tracking ids (typed by ``result_type``).
+
+## Inlets
+
+- **Run** · `EXEC` — Signal for controlling execution flow between nodes
+- **Result** · `DETECTION_RESULT` — Object detections: bounding box, class, score (and tracking id)
+
+## Config
+
+- **Status** · `STRING` — Text data
+- **Backend** · `CHOICES` — Which tracker implementation to use. Changing this rebuilds the tracker.
+- **Result Type** · `CHOICES` — Which result subtype the inlet and outlet carry. Changing this retypes both ports.
+
+## Outlets
+
+- **Tracked Ready** · `EXEC` — Signal for controlling execution flow between nodes
+- **Tracked** · `DETECTION_RESULT` — Object detections: bounding box, class, score (and tracking id)
+
+## Settings
+
+- **Backend** (choice) · default `'Flate'` — Which tracker implementation to use. Changing this rebuilds the tracker.
+- **Result Type** (choice) · default `'Detection'` — Which result subtype the inlet and outlet carry. Changing this retypes both ports.
+- **Max Cost** (flate) · default `0.5` — Largest distance still accepted as a match.
+- **Min Alive** (flate) · default `0` — Frames a track must survive before it is reported.
+- **Max Lost** (flate) · default `5` — Frames a track may go unseen before it is dropped.
+- **Include Stale** (flate) · default `False` — Also report tracks that were not matched this frame.
+- **Class Aware** (flate) · default `False` — Only match detections of the same class.
+- **Delta Time** (motpy) · default `0.1` — Kalman filter time step. Applied when the tracker is built.
+- **Min IoU** (motpy) · default `0.1` — Smallest overlap accepted as a match. Applied when the tracker is built.
+- **Multi-match Min IoU** (motpy) · default `1.0` — Above 1.0 disables multi-matching. Applied when the tracker is built.
+- **Min Steps Alive** (motpy) · default `-1` — Steps before a track is reported. None leaves it to motpy.
+- **Staleness Ratio** (motpy) · default `3.0` — Applied when the tracker is built.
+- **Max Staleness** (motpy) · default `12.0` — Applied when the tracker is built.
+- **Use Predicted Box** (motpy) · default `False` — Report the Kalman prediction rather than the detection.
+- **Enabled** (centroid) · default `True` — When off, detections pass through untracked.
+- **Max Lost** (centroid) · default `0` — Frames a track may go unseen. Applied when the tracker is built.
+
+## Reference
+
+- Ports: `execute` (`haywire-core:type:EXEC`), `status` (`haywire-core:type:STRING`), `tracked_ready` (`haywire-core:type:EXEC`), `result` (`haybale-visiongraph:type:DETECTION_RESULT`), `tracked` (`haybale-visiongraph:type:DETECTION_RESULT`), `choice.backend` (`haywire-core:type:CHOICES`), `choice.result_type` (`haywire-core:type:CHOICES`)
+- Settings: `choice.backend`, `choice.result_type`, `flate.max_cost`, `flate.min_alive`, `flate.max_lost`, `flate.include_stale`, `flate.class_aware`, `motpy.delta_time`, `motpy.min_iou`, `motpy.multi_match_min_iou`, `motpy.min_steps_alive`, `motpy.max_staleness_to_positive_ratio`, `motpy.max_staleness`, `motpy.use_predicted_bounding_box`, `centroid.enabled`, `centroid.max_lost`
