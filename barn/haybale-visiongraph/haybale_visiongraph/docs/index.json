@@ -1,10 +1,132 @@
 {
   "adapters": [],
-  "examples": {},
-  "files": [],
+  "examples": {
+    "oakNwebCam.haywire": {
+      "description": "",
+      "label": "",
+      "libraries": [
+        "haybale-core",
+        "haybale-image",
+        "haybale-visiongraph"
+      ],
+      "uses": {
+        "haybale-core:node:BeginPlayEventNode": [
+          "exec"
+        ],
+        "haybale-core:node:ShutdownEventNode": [
+          "exec"
+        ],
+        "haybale-image:node:ImageEventNode": [
+          "frame_ready",
+          "image",
+          "listen_callback"
+        ],
+        "haybale-visiongraph:node:FrameEventNode": [
+          "frame_ready",
+          "ir",
+          "subscription"
+        ],
+        "haybale-visiongraph:node:OakDCameraNode": [
+          "callbacks",
+          "start",
+          "stop"
+        ],
+        "haybale-visiongraph:node:ViewFrameNode": [
+          "execute",
+          "frame"
+        ],
+        "haybale-visiongraph:node:WebCameraNode": [
+          "callbacks",
+          "start",
+          "started",
+          "stop",
+          "stopped"
+        ]
+      }
+    },
+    "webcam.haywire": {
+      "description": "",
+      "label": "",
+      "libraries": [
+        "haybale-core",
+        "haybale-image",
+        "haybale-visiongraph",
+        "haywire-core"
+      ],
+      "uses": {
+        "haybale-core:node:BeginPlayEventNode": [
+          "exec"
+        ],
+        "haybale-core:node:PrintNode": [
+          "exec",
+          "message"
+        ],
+        "haybale-core:node:ShutdownEventNode": [
+          "exec"
+        ],
+        "haybale-image:node:ImageEventNode": [
+          "frame_ready",
+          "image",
+          "listen_callback"
+        ],
+        "haybale-visiongraph:node:AnnotateResultsNode": [
+          "annotated",
+          "execute",
+          "frame",
+          "frame_ready",
+          "result"
+        ],
+        "haybale-visiongraph:node:ObjectDetectorNode": [
+          "execute",
+          "frame",
+          "result",
+          "result_ready"
+        ],
+        "haybale-visiongraph:node:PoseEstimatorNode": [
+          "execute",
+          "frame",
+          "result",
+          "result_ready"
+        ],
+        "haybale-visiongraph:node:SegmenterNode": [
+          "execute",
+          "frame",
+          "result",
+          "result_ready"
+        ],
+        "haybale-visiongraph:node:ViewFrameNode": [
+          "execute",
+          "frame",
+          "frame_ready"
+        ],
+        "haybale-visiongraph:node:WebCameraNode": [
+          "callbacks",
+          "start",
+          "stop"
+        ],
+        "haywire-core:node:MetadataInfoNode": [
+          "carrier",
+          "text"
+        ]
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "oakNwebCam.haywire",
+      "size": 38208
+    },
+    {
+      "path": "webcam.haywire",
+      "size": 54114
+    }
+  ],
   "library": "haybale-visiongraph",
   "nodes": {
     "haybale-visiongraph:node:AnnotateResultsNode": {
+      "examples": [
+        "webcam.haywire"
+      ],
       "ports": [
         {
           "data_type": [
@@ -94,6 +216,9 @@
       ]
     },
     "haybale-visiongraph:node:FrameEventNode": {
+      "examples": [
+        "oakNwebCam.haywire"
+      ],
       "ports": [
         {
           "data_type": [
@@ -194,6 +319,9 @@
       ]
     },
     "haybale-visiongraph:node:OakDCameraNode": {
+      "examples": [
+        "oakNwebCam.haywire"
+      ],
       "ports": [
         {
           "data_type": [
@@ -283,6 +411,9 @@
       ]
     },
     "haybale-visiongraph:node:ObjectDetectorNode": {
+      "examples": [
+        "webcam.haywire"
+      ],
       "ports": [
         {
           "data_type": [
@@ -383,6 +514,9 @@
       ]
     },
     "haybale-visiongraph:node:PoseEstimatorNode": {
+      "examples": [
+        "webcam.haywire"
+      ],
       "ports": [
         {
           "data_type": [
@@ -483,6 +617,9 @@
       ]
     },
     "haybale-visiongraph:node:SegmenterNode": {
+      "examples": [
+        "webcam.haywire"
+      ],
       "ports": [
         {
           "data_type": [
@@ -671,6 +808,10 @@
       ]
     },
     "haybale-visiongraph:node:ViewFrameNode": {
+      "examples": [
+        "oakNwebCam.haywire",
+        "webcam.haywire"
+      ],
       "ports": [
         {
           "data_type": [
@@ -783,6 +924,10 @@
       ]
     },
     "haybale-visiongraph:node:WebCameraNode": {
+      "examples": [
+        "oakNwebCam.haywire",
+        "webcam.haywire"
+      ],
       "ports": [
         {
           "data_type": [
@@ -904,7 +1049,7 @@
   },
   "schema": 1,
   "source": {
-    "examples": "",
+    "examples": "examples/haybale-visiongraph/",
     "origin": "https://github.com/going-haywire/haybale-visiongraph",
     "path": "barn/haybale-visiongraph",
     "ref": "v0.0.47"

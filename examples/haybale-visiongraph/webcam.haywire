@@ -1,0 +1,2045 @@
+{
+  "format_version": 6,
+  "filestem": "webcam",
+  "created_at": "2026-09-06T15:18:06.135084",
+  "modified_at": "2026-12-24T13:08:13.684120",
+  "requires": {
+    "haybale-core": "0.6.11",
+    "haybale-image": "0.6.11",
+    "haybale-visiongraph": "0.0.47",
+    "haywire-core": "0.6.11"
+  },
+  "declarations": {
+    "haybale-core:node:BeginPlayEventNode": {
+      "exec": {
+        "kwargs": {
+          "label": "Execute",
+          "id": "exec",
+          "port_type": "outlet",
+          "show_widget": "never"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:EXEC"
+        }
+      },
+      "timestamp": {
+        "kwargs": {
+          "label": "Start Time",
+          "store_strategy": 4,
+          "id": "timestamp",
+          "port_type": "outlet",
+          "order": 1,
+          "show_widget": "never"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:FLOAT"
+        }
+      }
+    },
+    "haybale-core:node:PrintNode": {
+      "exec": {
+        "kwargs": {
+          "id": "exec",
+          "port_type": "inlet"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:EXEC"
+        }
+      },
+      "done": {
+        "kwargs": {
+          "id": "done",
+          "port_type": "outlet",
+          "order": 1,
+          "show_widget": "never"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:EXEC"
+        }
+      },
+      "message": {
+        "kwargs": {
+          "default": {
+            "value": "Hello, World!"
+          },
+          "store_strategy": 2,
+          "id": "message",
+          "port_type": "inlet",
+          "order": 2
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:STRING"
+        }
+      }
+    },
+    "haybale-core:node:ShutdownEventNode": {
+      "exec": {
+        "kwargs": {
+          "label": "Execute",
+          "id": "exec",
+          "port_type": "outlet",
+          "show_widget": "never"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:EXEC"
+        }
+      },
+      "timestamp": {
+        "kwargs": {
+          "label": "Shutdown Time",
+          "store_strategy": 4,
+          "id": "timestamp",
+          "port_type": "outlet",
+          "order": 1,
+          "show_widget": "never"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:FLOAT"
+        }
+      }
+    },
+    "haybale-image:node:ImageEventNode": {
+      "listen_callback": {
+        "kwargs": {
+          "label": "Listen",
+          "store_strategy": 4,
+          "id": "listen_callback",
+          "port_type": "outlet",
+          "show_widget": "never"
+        },
+        "recipe": {
+          "registry_key": "haybale-image:type:IMAGE_CALLBACK"
+        }
+      },
+      "frame_ready": {
+        "kwargs": {
+          "label": "Frame Ready",
+          "id": "frame_ready",
+          "port_type": "outlet",
+          "order": 1,
+          "show_widget": "never"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:EXEC"
+        }
+      },
+      "image": {
+        "kwargs": {
+          "id": "image",
+          "port_type": "outlet",
+          "order": 2,
+          "show_widget": "never"
+        },
+        "recipe": {
+          "registry_key": "haybale-image:type:IMAGE"
+        }
+      },
+      "timestamp": {
+        "kwargs": {
+          "label": "Timestamp (s)",
+          "store_strategy": 4,
+          "id": "timestamp",
+          "port_type": "outlet",
+          "order": 3,
+          "show_widget": "never"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:FLOAT"
+        }
+      },
+      "frame_number": {
+        "kwargs": {
+          "label": "Frame Number",
+          "store_strategy": 4,
+          "id": "frame_number",
+          "port_type": "outlet",
+          "order": 4,
+          "show_widget": "never"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:INT"
+        }
+      }
+    },
+    "haybale-visiongraph:node:AnnotateResultsNode": {
+      "execute": {
+        "kwargs": {
+          "label": "Run",
+          "id": "execute",
+          "port_type": "inlet"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:EXEC"
+        }
+      },
+      "result": {
+        "kwargs": {
+          "label": "Results",
+          "description": "Connect one or more estimator result outlets",
+          "store_strategy": 2,
+          "color": "#455a64",
+          "id": "result",
+          "port_type": "inlet",
+          "order": 1
+        },
+        "recipe": {
+          "registry_key": "haybale-core:type:POOLED",
+          "element_type": {
+            "registry_key": "haybale-visiongraph:type:VISION_RESULT"
+          }
+        }
+      },
+      "frame": {
+        "kwargs": {
+          "label": "Frame",
+          "id": "frame",
+          "port_type": "inlet",
+          "order": 2
+        },
+        "recipe": {
+          "registry_key": "haybale-image:type:RGB_IMAGE"
+        }
+      },
+      "frame_ready": {
+        "kwargs": {
+          "label": "Frame Ready",
+          "id": "frame_ready",
+          "port_type": "outlet",
+          "order": 3,
+          "show_widget": "never"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:EXEC"
+        }
+      },
+      "annotated": {
+        "kwargs": {
+          "label": "Annotated",
+          "id": "annotated",
+          "port_type": "outlet",
+          "order": 4,
+          "show_widget": "never"
+        },
+        "recipe": {
+          "registry_key": "haybale-image:type:RGB_IMAGE"
+        }
+      }
+    },
+    "haybale-visiongraph:node:ObjectDetectorNode": {
+      "execute": {
+        "kwargs": {
+          "label": "Run",
+          "id": "execute",
+          "port_type": "inlet"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:EXEC"
+        }
+      },
+      "frame": {
+        "kwargs": {
+          "label": "Frame",
+          "id": "frame",
+          "port_type": "inlet",
+          "order": 1
+        },
+        "recipe": {
+          "registry_key": "haybale-image:type:RGB_IMAGE"
+        }
+      },
+      "model": {
+        "kwargs": {
+          "description": "Which backend + weights to run. Changing this reloads the model.",
+          "store_strategy": 2,
+          "widget_config": {
+            "properties": {
+              "catalog_only": true,
+              "filter": {
+                "purpose": [
+                  "object-detection"
+                ]
+              },
+              "prefer": []
+            }
+          },
+          "id": "model",
+          "port_type": "inlet",
+          "order": 2,
+          "on_change": "hb_on_model_change"
+        },
+        "recipe": {
+          "registry_key": "haybale-models:type:MODEL_REF"
+        }
+      },
+      "status": {
+        "kwargs": {
+          "label": "Status",
+          "default": {
+            "value": "Idle"
+          },
+          "store_strategy": 4,
+          "widget_key": "haywire-core:widget:LabelWidget",
+          "id": "status",
+          "port_type": "config",
+          "order": 3,
+          "show_widget": "always"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:STRING"
+        }
+      },
+      "result_ready": {
+        "kwargs": {
+          "label": "Result Ready",
+          "id": "result_ready",
+          "port_type": "outlet",
+          "order": 4,
+          "show_widget": "never"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:EXEC"
+        }
+      },
+      "result": {
+        "kwargs": {
+          "label": "Result",
+          "id": "result",
+          "port_type": "outlet",
+          "order": 5,
+          "show_widget": "never"
+        },
+        "recipe": {
+          "registry_key": "haybale-visiongraph:type:DETECTION_RESULT"
+        }
+      },
+      "count": {
+        "kwargs": {
+          "label": "Count",
+          "store_strategy": 4,
+          "id": "count",
+          "port_type": "outlet",
+          "order": 6,
+          "show_widget": "never"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:INT"
+        }
+      }
+    },
+    "haybale-visiongraph:node:PoseEstimatorNode": {
+      "execute": {
+        "kwargs": {
+          "label": "Run",
+          "id": "execute",
+          "port_type": "inlet"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:EXEC"
+        }
+      },
+      "frame": {
+        "kwargs": {
+          "label": "Frame",
+          "id": "frame",
+          "port_type": "inlet",
+          "order": 1
+        },
+        "recipe": {
+          "registry_key": "haybale-image:type:RGB_IMAGE"
+        }
+      },
+      "model": {
+        "kwargs": {
+          "description": "Which backend + weights to run. Changing this reloads the model.",
+          "store_strategy": 2,
+          "widget_config": {
+            "properties": {
+              "catalog_only": true,
+              "filter": {
+                "purpose": [
+                  "pose-estimation"
+                ]
+              },
+              "prefer": []
+            }
+          },
+          "id": "model",
+          "port_type": "inlet",
+          "order": 2,
+          "on_change": "hb_on_model_change"
+        },
+        "recipe": {
+          "registry_key": "haybale-models:type:MODEL_REF"
+        }
+      },
+      "status": {
+        "kwargs": {
+          "label": "Status",
+          "default": {
+            "value": "Idle"
+          },
+          "store_strategy": 4,
+          "widget_key": "haywire-core:widget:LabelWidget",
+          "id": "status",
+          "port_type": "config",
+          "order": 3,
+          "show_widget": "always"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:STRING"
+        }
+      },
+      "result_ready": {
+        "kwargs": {
+          "label": "Result Ready",
+          "id": "result_ready",
+          "port_type": "outlet",
+          "order": 4,
+          "show_widget": "never"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:EXEC"
+        }
+      },
+      "result": {
+        "kwargs": {
+          "label": "Result",
+          "id": "result",
+          "port_type": "outlet",
+          "order": 5,
+          "show_widget": "never"
+        },
+        "recipe": {
+          "registry_key": "haybale-visiongraph:type:POSE_RESULT"
+        }
+      },
+      "count": {
+        "kwargs": {
+          "label": "Count",
+          "store_strategy": 4,
+          "id": "count",
+          "port_type": "outlet",
+          "order": 6,
+          "show_widget": "never"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:INT"
+        }
+      }
+    },
+    "haybale-visiongraph:node:SegmenterNode": {
+      "execute": {
+        "kwargs": {
+          "label": "Run",
+          "id": "execute",
+          "port_type": "inlet"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:EXEC"
+        }
+      },
+      "frame": {
+        "kwargs": {
+          "label": "Frame",
+          "id": "frame",
+          "port_type": "inlet",
+          "order": 1
+        },
+        "recipe": {
+          "registry_key": "haybale-image:type:RGB_IMAGE"
+        }
+      },
+      "model": {
+        "kwargs": {
+          "description": "Which backend + weights to run. Changing this reloads the model.",
+          "store_strategy": 2,
+          "widget_config": {
+            "properties": {
+              "catalog_only": true,
+              "filter": {
+                "purpose": [
+                  "segmentation"
+                ]
+              },
+              "prefer": []
+            }
+          },
+          "id": "model",
+          "port_type": "inlet",
+          "order": 2,
+          "on_change": "hb_on_model_change"
+        },
+        "recipe": {
+          "registry_key": "haybale-models:type:MODEL_REF"
+        }
+      },
+      "status": {
+        "kwargs": {
+          "label": "Status",
+          "default": {
+            "value": "Idle"
+          },
+          "store_strategy": 4,
+          "widget_key": "haywire-core:widget:LabelWidget",
+          "id": "status",
+          "port_type": "config",
+          "order": 3,
+          "show_widget": "always"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:STRING"
+        }
+      },
+      "result_ready": {
+        "kwargs": {
+          "label": "Result Ready",
+          "id": "result_ready",
+          "port_type": "outlet",
+          "order": 4,
+          "show_widget": "never"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:EXEC"
+        }
+      },
+      "result": {
+        "kwargs": {
+          "label": "Result",
+          "id": "result",
+          "port_type": "outlet",
+          "order": 5,
+          "show_widget": "never"
+        },
+        "recipe": {
+          "registry_key": "haybale-visiongraph:type:SEGMENTATION_RESULT"
+        }
+      },
+      "count": {
+        "kwargs": {
+          "label": "Count",
+          "store_strategy": 4,
+          "id": "count",
+          "port_type": "outlet",
+          "order": 6,
+          "show_widget": "never"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:INT"
+        }
+      }
+    },
+    "haybale-visiongraph:node:ViewFrameNode": {
+      "execute": {
+        "kwargs": {
+          "label": "Analyze Frame",
+          "id": "execute",
+          "port_type": "inlet"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:EXEC"
+        }
+      },
+      "frame": {
+        "kwargs": {
+          "label": "Frame",
+          "widget_key": "haybale-image:widget:ImageViewerWidget",
+          "widget_config": {
+            "properties": {
+              "mode": "stream",
+              "quality": 85
+            }
+          },
+          "id": "frame",
+          "port_type": "inlet",
+          "order": 1,
+          "show_widget": "when_linked"
+        },
+        "recipe": {
+          "registry_key": "haybale-image:type:RGB_IMAGE"
+        }
+      },
+      "info_display": {
+        "kwargs": {
+          "label": "Frame Info",
+          "default": {
+            "value": "No frame yet"
+          },
+          "store_strategy": 4,
+          "widget_key": "haywire-core:widget:LabelWidget",
+          "id": "info_display",
+          "port_type": "config",
+          "order": 2,
+          "show_widget": "always"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:STRING"
+        }
+      },
+      "frame_ready": {
+        "kwargs": {
+          "label": "Frame Ready",
+          "id": "frame_ready",
+          "port_type": "outlet",
+          "order": 3,
+          "show_widget": "never"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:EXEC"
+        }
+      },
+      "frame_pass": {
+        "kwargs": {
+          "label": "Frame Pass",
+          "id": "frame_pass",
+          "port_type": "outlet",
+          "order": 4,
+          "show_widget": "never"
+        },
+        "recipe": {
+          "registry_key": "haybale-image:type:RGB_IMAGE"
+        }
+      },
+      "timestamp": {
+        "kwargs": {
+          "label": "Timestamp (s)",
+          "store_strategy": 4,
+          "id": "timestamp",
+          "port_type": "outlet",
+          "order": 5,
+          "show_widget": "never"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:FLOAT"
+        }
+      },
+      "frame_number": {
+        "kwargs": {
+          "label": "Frame Number",
+          "store_strategy": 4,
+          "id": "frame_number",
+          "port_type": "outlet",
+          "order": 6,
+          "show_widget": "never"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:INT"
+        }
+      },
+      "width": {
+        "kwargs": {
+          "label": "Width",
+          "store_strategy": 4,
+          "id": "width",
+          "port_type": "outlet",
+          "order": 7,
+          "show_widget": "never"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:INT"
+        }
+      },
+      "height": {
+        "kwargs": {
+          "label": "Height",
+          "store_strategy": 4,
+          "id": "height",
+          "port_type": "outlet",
+          "order": 8,
+          "show_widget": "never"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:INT"
+        }
+      }
+    },
+    "haybale-visiongraph:node:WebCameraNode": {
+      "start": {
+        "kwargs": {
+          "label": "Start",
+          "id": "start",
+          "port_type": "inlet"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:EXEC"
+        }
+      },
+      "stop": {
+        "kwargs": {
+          "label": "Stop",
+          "id": "stop",
+          "port_type": "inlet",
+          "order": 1
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:EXEC"
+        }
+      },
+      "callbacks": {
+        "kwargs": {
+          "label": "Subscribers",
+          "description": "Connect to an Image Event node. The webcam delivers single colour images.",
+          "store_strategy": 2,
+          "color": "#3f8fd2",
+          "id": "callbacks",
+          "port_type": "inlet",
+          "order": 2
+        },
+        "recipe": {
+          "registry_key": "haybale-core:type:POOLED",
+          "element_type": {
+            "registry_key": "haybale-image:type:IMAGE_CALLBACK"
+          }
+        }
+      },
+      "status": {
+        "kwargs": {
+          "label": "Status",
+          "default": {
+            "value": "Idle"
+          },
+          "store_strategy": 4,
+          "widget_key": "haywire-core:widget:LabelWidget",
+          "id": "status",
+          "port_type": "config",
+          "order": 3,
+          "show_widget": "always"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:STRING"
+        }
+      },
+      "started": {
+        "kwargs": {
+          "label": "Started",
+          "id": "started",
+          "port_type": "outlet",
+          "order": 4,
+          "show_widget": "never"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:EXEC"
+        }
+      },
+      "stopped": {
+        "kwargs": {
+          "label": "Stopped",
+          "id": "stopped",
+          "port_type": "outlet",
+          "order": 5,
+          "show_widget": "never"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:EXEC"
+        }
+      }
+    },
+    "haywire-core:node:MetadataInfoNode": {
+      "carrier": {
+        "kwargs": {
+          "description": "The value to list",
+          "id": "carrier",
+          "port_type": "inlet"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:CARRIER"
+        }
+      },
+      "text": {
+        "kwargs": {
+          "label": "Text",
+          "description": "What the value carries, one line each",
+          "store_strategy": 4,
+          "id": "text",
+          "port_type": "outlet",
+          "order": 1,
+          "show_widget": "never"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:STRING"
+        }
+      },
+      "count": {
+        "kwargs": {
+          "label": "Count",
+          "description": "How many fields the value carries",
+          "store_strategy": 4,
+          "id": "count",
+          "port_type": "outlet",
+          "order": 2,
+          "show_widget": "never"
+        },
+        "recipe": {
+          "registry_key": "haywire-core:type:INT"
+        }
+      }
+    }
+  },
+  "meta": {
+    "values": {},
+    "promoted": {}
+  },
+  "nodes": {
+    "BeginPlayNode_87f32274": {
+      "node_id": "BeginPlayNode_87f32274",
+      "registry_key": "haybale-core:node:BeginPlayEventNode",
+      "node_data": {
+        "ports": {
+          "exec": {
+            "kwargs": {
+              "id": "exec",
+              "port_type": "outlet"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:EXEC"
+            }
+          },
+          "timestamp": {
+            "kwargs": {
+              "id": "timestamp",
+              "port_type": "outlet"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:FLOAT"
+            },
+            "field_data": {
+              "value": 1794048302.1914759
+            }
+          }
+        },
+        "settings": {},
+        "props": {
+          "values": {
+            "posX": 550.0,
+            "posY": 1400.0,
+            "width": 256,
+            "height": 138
+          },
+          "promoted": {}
+        },
+        "store": {}
+      }
+    },
+    "WebCameraNode_15b5bccb": {
+      "node_id": "WebCameraNode_15b5bccb",
+      "registry_key": "haybale-visiongraph:node:WebCameraNode",
+      "node_data": {
+        "ports": {
+          "start": {
+            "kwargs": {
+              "id": "start",
+              "port_type": "inlet"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:EXEC"
+            }
+          },
+          "stop": {
+            "kwargs": {
+              "id": "stop",
+              "port_type": "inlet"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:EXEC"
+            }
+          },
+          "camera_index": {
+            "kwargs": {
+              "label": "Camera Index",
+              "store_strategy": 14,
+              "widget_config": {
+                "properties": {
+                  "min": 0,
+                  "max": 10,
+                  "step": 1
+                }
+              },
+              "id": "camera_index",
+              "port_type": "config",
+              "order": 2,
+              "show_widget": "always"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:INT"
+            },
+            "field_data": {
+              "value": 0
+            }
+          },
+          "width": {
+            "kwargs": {
+              "label": "Width (0=auto)",
+              "store_strategy": 14,
+              "widget_config": {
+                "properties": {
+                  "min": 0,
+                  "max": 3840,
+                  "step": 1
+                }
+              },
+              "id": "width",
+              "port_type": "config",
+              "order": 3,
+              "show_widget": "always"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:INT"
+            },
+            "field_data": {
+              "value": 1280
+            }
+          },
+          "height": {
+            "kwargs": {
+              "label": "Height (0=auto)",
+              "store_strategy": 14,
+              "widget_config": {
+                "properties": {
+                  "min": 0,
+                  "max": 2160,
+                  "step": 1
+                }
+              },
+              "id": "height",
+              "port_type": "config",
+              "order": 4,
+              "show_widget": "always"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:INT"
+            },
+            "field_data": {
+              "value": 720
+            }
+          },
+          "fps": {
+            "kwargs": {
+              "label": "FPS (0=auto)",
+              "store_strategy": 14,
+              "widget_config": {
+                "properties": {
+                  "min": 0,
+                  "max": 120,
+                  "step": 1
+                }
+              },
+              "id": "fps",
+              "port_type": "config",
+              "order": 5,
+              "show_widget": "always"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:INT"
+            },
+            "field_data": {
+              "value": 0
+            }
+          },
+          "frame_skip": {
+            "kwargs": {
+              "label": "Frame Skip",
+              "default": {
+                "value": 1
+              },
+              "store_strategy": 14,
+              "widget_config": {
+                "properties": {
+                  "min": 1,
+                  "max": 60,
+                  "step": 1
+                }
+              },
+              "id": "frame_skip",
+              "port_type": "config",
+              "order": 6,
+              "show_widget": "always"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:INT"
+            },
+            "field_data": {
+              "value": 1
+            }
+          },
+          "callbacks": {
+            "kwargs": {
+              "id": "callbacks",
+              "port_type": "inlet",
+              "order": 7
+            },
+            "recipe": {
+              "registry_key": "haybale-core:type:POOLED",
+              "element_type": {
+                "registry_key": "haybale-image:type:IMAGE_CALLBACK"
+              }
+            }
+          },
+          "status": {
+            "kwargs": {
+              "id": "status",
+              "port_type": "config",
+              "order": 8
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:STRING"
+            },
+            "field_data": {
+              "value": "Shutdown"
+            }
+          },
+          "started": {
+            "kwargs": {
+              "id": "started",
+              "port_type": "outlet",
+              "order": 9
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:EXEC"
+            }
+          },
+          "stopped": {
+            "kwargs": {
+              "id": "stopped",
+              "port_type": "outlet",
+              "order": 10
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:EXEC"
+            }
+          }
+        },
+        "settings": {
+          "capture": {
+            "values": {},
+            "promoted": {
+              "capture.camera_index": {
+                "direction": "config"
+              },
+              "capture.frame_skip": {
+                "direction": "config"
+              }
+            }
+          },
+          "image": {
+            "values": {},
+            "promoted": {}
+          }
+        },
+        "props": {
+          "values": {
+            "posX": 920.0,
+            "posY": 1160.0,
+            "width": 256,
+            "height": 580
+          },
+          "promoted": {}
+        },
+        "store": {}
+      }
+    },
+    "ShutdownNode_f1b20b45": {
+      "node_id": "ShutdownNode_f1b20b45",
+      "registry_key": "haybale-core:node:ShutdownEventNode",
+      "node_data": {
+        "ports": {
+          "exec": {
+            "kwargs": {
+              "id": "exec",
+              "port_type": "outlet"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:EXEC"
+            }
+          },
+          "timestamp": {
+            "kwargs": {
+              "id": "timestamp",
+              "port_type": "outlet"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:FLOAT"
+            },
+            "field_data": {
+              "value": 1794048324.661502
+            }
+          }
+        },
+        "settings": {},
+        "props": {
+          "values": {
+            "posX": 550.0,
+            "posY": 1600.0,
+            "width": 256,
+            "height": 138
+          },
+          "promoted": {}
+        },
+        "store": {}
+      }
+    },
+    "FrameDisplayNode_e397b53f": {
+      "node_id": "FrameDisplayNode_e397b53f",
+      "registry_key": "haybale-visiongraph:node:ViewFrameNode",
+      "node_data": {
+        "ports": {
+          "execute": {
+            "kwargs": {
+              "id": "execute",
+              "port_type": "inlet"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:EXEC"
+            }
+          },
+          "frame": {
+            "kwargs": {
+              "id": "frame",
+              "port_type": "inlet"
+            },
+            "recipe": {
+              "registry_key": "haybale-image:type:RGB_IMAGE"
+            }
+          },
+          "info_display": {
+            "kwargs": {
+              "id": "info_display",
+              "port_type": "config"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:STRING"
+            },
+            "field_data": {
+              "value": "Frame #534 | 640x480x3 | 20.83s | 25.6 FPS"
+            }
+          },
+          "frame_ready": {
+            "kwargs": {
+              "id": "frame_ready",
+              "port_type": "outlet"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:EXEC"
+            }
+          },
+          "frame_pass": {
+            "kwargs": {
+              "id": "frame_pass",
+              "port_type": "outlet"
+            },
+            "recipe": {
+              "registry_key": "haybale-image:type:RGB_IMAGE"
+            }
+          },
+          "timestamp": {
+            "kwargs": {
+              "id": "timestamp",
+              "port_type": "outlet"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:FLOAT"
+            },
+            "field_data": {
+              "value": 20.831835746765137
+            }
+          },
+          "frame_number": {
+            "kwargs": {
+              "id": "frame_number",
+              "port_type": "outlet"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:INT"
+            },
+            "field_data": {
+              "value": 534
+            }
+          },
+          "width": {
+            "kwargs": {
+              "id": "width",
+              "port_type": "outlet"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:INT"
+            },
+            "field_data": {
+              "value": 640
+            }
+          },
+          "height": {
+            "kwargs": {
+              "id": "height",
+              "port_type": "outlet"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:INT"
+            },
+            "field_data": {
+              "value": 480
+            }
+          }
+        },
+        "settings": {},
+        "props": {
+          "values": {
+            "posX": 2540.0,
+            "posY": 1760.0,
+            "width": 297,
+            "height": 510
+          },
+          "promoted": {}
+        },
+        "store": {}
+      }
+    },
+    "SegmentationNode_09e0c64d": {
+      "node_id": "SegmentationNode_09e0c64d",
+      "registry_key": "haybale-visiongraph:node:SegmenterNode",
+      "node_data": {
+        "ports": {
+          "execute": {
+            "kwargs": {
+              "id": "execute",
+              "port_type": "inlet"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:EXEC"
+            }
+          },
+          "frame": {
+            "kwargs": {
+              "id": "frame",
+              "port_type": "inlet"
+            },
+            "recipe": {
+              "registry_key": "haybale-image:type:RGB_IMAGE"
+            }
+          },
+          "model": {
+            "kwargs": {
+              "id": "model",
+              "port_type": "inlet"
+            },
+            "recipe": {
+              "registry_key": "haybale-models:type:MODEL_REF"
+            },
+            "field_data": {
+              "value": {
+                "catalog": "haybale-visiongraph:catalog:yolov8n-seg"
+              }
+            }
+          },
+          "status": {
+            "kwargs": {
+              "id": "status",
+              "port_type": "config"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:STRING"
+            },
+            "field_data": {
+              "value": "1 results · 22ms"
+            }
+          },
+          "result_ready": {
+            "kwargs": {
+              "id": "result_ready",
+              "port_type": "outlet"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:EXEC"
+            }
+          },
+          "result": {
+            "kwargs": {
+              "id": "result",
+              "port_type": "outlet"
+            },
+            "recipe": {
+              "registry_key": "haybale-visiongraph:type:SEGMENTATION_RESULT"
+            }
+          },
+          "count": {
+            "kwargs": {
+              "id": "count",
+              "port_type": "outlet"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:INT"
+            },
+            "field_data": {
+              "value": 1
+            }
+          }
+        },
+        "settings": {
+          "inference": {
+            "values": {},
+            "promoted": {
+              "inference.min_score": {
+                "direction": "config"
+              }
+            }
+          },
+          "overlay": {
+            "values": {},
+            "promoted": {}
+          },
+          "nms": {
+            "values": {},
+            "promoted": {}
+          },
+          "segmentation": {
+            "values": {},
+            "promoted": {}
+          },
+          "openvino": {
+            "values": {},
+            "promoted": {}
+          }
+        },
+        "props": {
+          "values": {
+            "posX": 920.0,
+            "posY": 1820.0,
+            "width": 283,
+            "height": 352
+          },
+          "promoted": {}
+        },
+        "store": {}
+      }
+    },
+    "AnnotateNode_5e8896eb": {
+      "node_id": "AnnotateNode_5e8896eb",
+      "registry_key": "haybale-visiongraph:node:AnnotateResultsNode",
+      "node_data": {
+        "ports": {
+          "execute": {
+            "kwargs": {
+              "id": "execute",
+              "port_type": "inlet"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:EXEC"
+            }
+          },
+          "result": {
+            "kwargs": {
+              "id": "result",
+              "port_type": "inlet"
+            },
+            "recipe": {
+              "registry_key": "haybale-core:type:POOLED",
+              "element_type": {
+                "registry_key": "haybale-visiongraph:type:VISION_RESULT"
+              }
+            }
+          },
+          "frame": {
+            "kwargs": {
+              "id": "frame",
+              "port_type": "inlet"
+            },
+            "recipe": {
+              "registry_key": "haybale-image:type:RGB_IMAGE"
+            }
+          },
+          "min_score": {
+            "kwargs": {
+              "label": "Min Score",
+              "description": "Decimal numberer",
+              "store_strategy": 14,
+              "widget_config": {
+                "properties": {
+                  "min": 0.0,
+                  "max": 1.0,
+                  "step": 0.05
+                }
+              },
+              "id": "min_score",
+              "port_type": "config",
+              "order": 3,
+              "show_widget": "always"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:FLOAT"
+            },
+            "field_data": {
+              "value": 0.0
+            }
+          },
+          "show_info": {
+            "kwargs": {
+              "label": "Show Info",
+              "default": {
+                "value": true
+              },
+              "store_strategy": 14,
+              "id": "show_info",
+              "port_type": "config",
+              "order": 4,
+              "show_widget": "always"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:BOOL"
+            },
+            "field_data": {
+              "value": true
+            }
+          },
+          "frame_ready": {
+            "kwargs": {
+              "id": "frame_ready",
+              "port_type": "outlet",
+              "order": 5
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:EXEC"
+            }
+          },
+          "annotated": {
+            "kwargs": {
+              "id": "annotated",
+              "port_type": "outlet",
+              "order": 6
+            },
+            "recipe": {
+              "registry_key": "haybale-image:type:RGB_IMAGE"
+            }
+          }
+        },
+        "settings": {
+          "style": {
+            "values": {},
+            "promoted": {}
+          }
+        },
+        "props": {
+          "values": {
+            "posX": 2120.0,
+            "posY": 1900.0,
+            "width": 283,
+            "height": 328
+          },
+          "promoted": {}
+        },
+        "store": {}
+      }
+    },
+    "ObjectDetectorNode_16498c61": {
+      "node_id": "ObjectDetectorNode_16498c61",
+      "registry_key": "haybale-visiongraph:node:ObjectDetectorNode",
+      "node_data": {
+        "ports": {
+          "execute": {
+            "kwargs": {
+              "id": "execute",
+              "port_type": "inlet"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:EXEC"
+            }
+          },
+          "frame": {
+            "kwargs": {
+              "id": "frame",
+              "port_type": "inlet"
+            },
+            "recipe": {
+              "registry_key": "haybale-image:type:RGB_IMAGE"
+            }
+          },
+          "model": {
+            "kwargs": {
+              "id": "model",
+              "port_type": "inlet"
+            },
+            "recipe": {
+              "registry_key": "haybale-models:type:MODEL_REF"
+            },
+            "field_data": {
+              "value": {
+                "catalog": "haybale-visiongraph:catalog:yolov8n"
+              }
+            }
+          },
+          "min_score": {
+            "kwargs": {
+              "label": "Min Score",
+              "description": "Decimal numberer",
+              "store_strategy": 14,
+              "widget_config": {
+                "properties": {
+                  "min": 0.0,
+                  "max": 1.0,
+                  "step": 0.05
+                }
+              },
+              "id": "min_score",
+              "port_type": "config",
+              "order": 3,
+              "show_widget": "always"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:FLOAT"
+            },
+            "field_data": {
+              "value": 0.0
+            }
+          },
+          "status": {
+            "kwargs": {
+              "id": "status",
+              "port_type": "config",
+              "order": 4
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:STRING"
+            },
+            "field_data": {
+              "value": "1 results · 13ms"
+            }
+          },
+          "result_ready": {
+            "kwargs": {
+              "id": "result_ready",
+              "port_type": "outlet",
+              "order": 5
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:EXEC"
+            }
+          },
+          "result": {
+            "kwargs": {
+              "id": "result",
+              "port_type": "outlet",
+              "order": 6
+            },
+            "recipe": {
+              "registry_key": "haybale-visiongraph:type:DETECTION_RESULT"
+            }
+          },
+          "count": {
+            "kwargs": {
+              "id": "count",
+              "port_type": "outlet",
+              "order": 7
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:INT"
+            },
+            "field_data": {
+              "value": 1
+            }
+          }
+        },
+        "settings": {
+          "inference": {
+            "values": {},
+            "promoted": {
+              "inference.min_score": {
+                "direction": "config"
+              }
+            }
+          },
+          "overlay": {
+            "values": {},
+            "promoted": {}
+          },
+          "nms": {
+            "values": {},
+            "promoted": {}
+          },
+          "openvino": {
+            "values": {},
+            "promoted": {}
+          }
+        },
+        "props": {
+          "values": {
+            "posX": 1300.0,
+            "posY": 2150.0,
+            "width": 283,
+            "height": 398
+          },
+          "promoted": {}
+        },
+        "store": {}
+      }
+    },
+    "PoseEstimatorNode_4cc98304": {
+      "node_id": "PoseEstimatorNode_4cc98304",
+      "registry_key": "haybale-visiongraph:node:PoseEstimatorNode",
+      "node_data": {
+        "ports": {
+          "execute": {
+            "kwargs": {
+              "id": "execute",
+              "port_type": "inlet"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:EXEC"
+            }
+          },
+          "frame": {
+            "kwargs": {
+              "id": "frame",
+              "port_type": "inlet"
+            },
+            "recipe": {
+              "registry_key": "haybale-image:type:RGB_IMAGE"
+            }
+          },
+          "model": {
+            "kwargs": {
+              "id": "model",
+              "port_type": "inlet"
+            },
+            "recipe": {
+              "registry_key": "haybale-models:type:MODEL_REF"
+            },
+            "field_data": {
+              "value": {
+                "catalog": "haybale-visiongraph:catalog:pose_landmarker_lite"
+              }
+            }
+          },
+          "status": {
+            "kwargs": {
+              "id": "status",
+              "port_type": "config"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:STRING"
+            },
+            "field_data": {
+              "value": "1 results · 12ms"
+            }
+          },
+          "result_ready": {
+            "kwargs": {
+              "id": "result_ready",
+              "port_type": "outlet"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:EXEC"
+            }
+          },
+          "result": {
+            "kwargs": {
+              "id": "result",
+              "port_type": "outlet"
+            },
+            "recipe": {
+              "registry_key": "haybale-visiongraph:type:POSE_RESULT"
+            }
+          },
+          "count": {
+            "kwargs": {
+              "id": "count",
+              "port_type": "outlet"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:INT"
+            },
+            "field_data": {
+              "value": 1
+            }
+          }
+        },
+        "settings": {
+          "inference": {
+            "values": {},
+            "promoted": {
+              "inference.min_score": {
+                "direction": "config"
+              }
+            }
+          },
+          "overlay": {
+            "values": {},
+            "promoted": {}
+          },
+          "mediapipe": {
+            "values": {},
+            "promoted": {}
+          },
+          "movenet": {
+            "values": {},
+            "promoted": {}
+          },
+          "nms": {
+            "values": {},
+            "promoted": {}
+          },
+          "openvino": {
+            "values": {},
+            "promoted": {}
+          }
+        },
+        "props": {
+          "values": {
+            "posX": 1740.0,
+            "posY": 2300.0,
+            "width": 283,
+            "height": 352,
+            "z": 1
+          },
+          "promoted": {}
+        },
+        "store": {}
+      }
+    },
+    "MetadataInfoNode_d1a90bf2": {
+      "node_id": "MetadataInfoNode_d1a90bf2",
+      "registry_key": "haywire-core:node:MetadataInfoNode",
+      "node_data": {
+        "ports": {
+          "carrier": {
+            "kwargs": {
+              "id": "carrier",
+              "port_type": "inlet"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:CARRIER"
+            }
+          },
+          "text": {
+            "kwargs": {
+              "id": "text",
+              "port_type": "outlet"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:STRING"
+            },
+            "field_data": {
+              "value": "camera_timestamp (FLOAT) = 20.831835746765137\ncamera_frame_number (INT) = 534"
+            }
+          },
+          "count": {
+            "kwargs": {
+              "id": "count",
+              "port_type": "outlet"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:INT"
+            },
+            "field_data": {
+              "value": 2
+            }
+          }
+        },
+        "settings": {},
+        "props": {
+          "values": {
+            "posX": 2540.0,
+            "posY": 1520.0,
+            "width": 256,
+            "height": 166,
+            "z": 2
+          },
+          "promoted": {}
+        },
+        "store": {}
+      }
+    },
+    "PrintNode_8258605f": {
+      "node_id": "PrintNode_8258605f",
+      "registry_key": "haybale-core:node:PrintNode",
+      "node_data": {
+        "ports": {
+          "exec": {
+            "kwargs": {
+              "id": "exec",
+              "port_type": "inlet"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:EXEC"
+            }
+          },
+          "done": {
+            "kwargs": {
+              "id": "done",
+              "port_type": "outlet"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:EXEC"
+            }
+          },
+          "message": {
+            "kwargs": {
+              "id": "message",
+              "port_type": "inlet"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:STRING"
+            },
+            "field_data": {
+              "value": "Hello, World!"
+            }
+          }
+        },
+        "settings": {},
+        "props": {
+          "values": {
+            "posX": 2941.3403003221742,
+            "posY": 1838.6074695270445,
+            "width": 256,
+            "height": 166,
+            "z": 3
+          },
+          "promoted": {}
+        },
+        "store": {}
+      }
+    },
+    "ImageEventNode_2cb76146": {
+      "node_id": "ImageEventNode_2cb76146",
+      "registry_key": "haybale-image:node:ImageEventNode",
+      "node_data": {
+        "ports": {
+          "listen_callback": {
+            "kwargs": {
+              "id": "listen_callback",
+              "port_type": "outlet"
+            },
+            "recipe": {
+              "registry_key": "haybale-image:type:IMAGE_CALLBACK"
+            },
+            "field_data": {
+              "name": "ImageEventNode_2cb76146"
+            }
+          },
+          "frame_ready": {
+            "kwargs": {
+              "id": "frame_ready",
+              "port_type": "outlet"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:EXEC"
+            }
+          },
+          "image": {
+            "kwargs": {
+              "id": "image",
+              "port_type": "outlet"
+            },
+            "recipe": {
+              "registry_key": "haybale-image:type:IMAGE"
+            }
+          },
+          "timestamp": {
+            "kwargs": {
+              "id": "timestamp",
+              "port_type": "outlet"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:FLOAT"
+            },
+            "field_data": {
+              "value": 0.0
+            }
+          },
+          "frame_number": {
+            "kwargs": {
+              "id": "frame_number",
+              "port_type": "outlet"
+            },
+            "recipe": {
+              "registry_key": "haywire-core:type:INT"
+            },
+            "field_data": {
+              "value": 0
+            }
+          }
+        },
+        "settings": {
+          "dispatch": {
+            "values": {},
+            "promoted": {}
+          },
+          "delivery": {
+            "values": {},
+            "promoted": {}
+          }
+        },
+        "props": {
+          "values": {
+            "posX": 550.0,
+            "posY": 1850.0
+          },
+          "promoted": {}
+        },
+        "store": {}
+      }
+    }
+  },
+  "edges": {
+    "BeginPlayNode_87f32274[exec]->WebCameraNode_15b5bccb[start]": {
+      "source_node_id": "BeginPlayNode_87f32274",
+      "outlet_port_id": "exec",
+      "sink_node_id": "WebCameraNode_15b5bccb",
+      "inlet_port_id": "start",
+      "chain_adapter_keys": [],
+      "propagation": "eager"
+    },
+    "ShutdownNode_f1b20b45[exec]->WebCameraNode_15b5bccb[stop]": {
+      "source_node_id": "ShutdownNode_f1b20b45",
+      "outlet_port_id": "exec",
+      "sink_node_id": "WebCameraNode_15b5bccb",
+      "inlet_port_id": "stop",
+      "chain_adapter_keys": [],
+      "propagation": "eager"
+    },
+    "SegmentationNode_09e0c64d[result]->AnnotateNode_5e8896eb[result]": {
+      "source_node_id": "SegmentationNode_09e0c64d",
+      "outlet_port_id": "result",
+      "sink_node_id": "AnnotateNode_5e8896eb",
+      "inlet_port_id": "result",
+      "chain_adapter_keys": [],
+      "propagation": "eager"
+    },
+    "AnnotateNode_5e8896eb[annotated]->FrameDisplayNode_e397b53f[frame]": {
+      "source_node_id": "AnnotateNode_5e8896eb",
+      "outlet_port_id": "annotated",
+      "sink_node_id": "FrameDisplayNode_e397b53f",
+      "inlet_port_id": "frame",
+      "chain_adapter_keys": [],
+      "propagation": "eager"
+    },
+    "AnnotateNode_5e8896eb[frame_ready]->FrameDisplayNode_e397b53f[execute]": {
+      "source_node_id": "AnnotateNode_5e8896eb",
+      "outlet_port_id": "frame_ready",
+      "sink_node_id": "FrameDisplayNode_e397b53f",
+      "inlet_port_id": "execute",
+      "chain_adapter_keys": [],
+      "propagation": "eager"
+    },
+    "SegmentationNode_09e0c64d[result_ready]->ObjectDetectorNode_16498c61[execute]": {
+      "source_node_id": "SegmentationNode_09e0c64d",
+      "outlet_port_id": "result_ready",
+      "sink_node_id": "ObjectDetectorNode_16498c61",
+      "inlet_port_id": "execute",
+      "chain_adapter_keys": [],
+      "propagation": "eager"
+    },
+    "ObjectDetectorNode_16498c61[result]->AnnotateNode_5e8896eb[result]": {
+      "source_node_id": "ObjectDetectorNode_16498c61",
+      "outlet_port_id": "result",
+      "sink_node_id": "AnnotateNode_5e8896eb",
+      "inlet_port_id": "result",
+      "chain_adapter_keys": [],
+      "propagation": "eager"
+    },
+    "ObjectDetectorNode_16498c61[result_ready]->PoseEstimatorNode_4cc98304[execute]": {
+      "source_node_id": "ObjectDetectorNode_16498c61",
+      "outlet_port_id": "result_ready",
+      "sink_node_id": "PoseEstimatorNode_4cc98304",
+      "inlet_port_id": "execute",
+      "chain_adapter_keys": [],
+      "propagation": "eager"
+    },
+    "PoseEstimatorNode_4cc98304[result_ready]->AnnotateNode_5e8896eb[execute]": {
+      "source_node_id": "PoseEstimatorNode_4cc98304",
+      "outlet_port_id": "result_ready",
+      "sink_node_id": "AnnotateNode_5e8896eb",
+      "inlet_port_id": "execute",
+      "chain_adapter_keys": [],
+      "propagation": "eager"
+    },
+    "PoseEstimatorNode_4cc98304[result]->AnnotateNode_5e8896eb[result]": {
+      "source_node_id": "PoseEstimatorNode_4cc98304",
+      "outlet_port_id": "result",
+      "sink_node_id": "AnnotateNode_5e8896eb",
+      "inlet_port_id": "result",
+      "chain_adapter_keys": [],
+      "propagation": "eager"
+    },
+    "MetadataInfoNode_d1a90bf2[text]->PrintNode_8258605f[message]": {
+      "source_node_id": "MetadataInfoNode_d1a90bf2",
+      "outlet_port_id": "text",
+      "sink_node_id": "PrintNode_8258605f",
+      "inlet_port_id": "message",
+      "chain_adapter_keys": [],
+      "propagation": "eager"
+    },
+    "FrameDisplayNode_e397b53f[frame_ready]->PrintNode_8258605f[exec]": {
+      "source_node_id": "FrameDisplayNode_e397b53f",
+      "outlet_port_id": "frame_ready",
+      "sink_node_id": "PrintNode_8258605f",
+      "inlet_port_id": "exec",
+      "chain_adapter_keys": [],
+      "propagation": "eager"
+    },
+    "ImageEventNode_2cb76146[listen_callback]->WebCameraNode_15b5bccb[callbacks]": {
+      "source_node_id": "ImageEventNode_2cb76146",
+      "outlet_port_id": "listen_callback",
+      "sink_node_id": "WebCameraNode_15b5bccb",
+      "inlet_port_id": "callbacks",
+      "chain_adapter_keys": []
+    },
+    "ImageEventNode_2cb76146[frame_ready]->SegmentationNode_09e0c64d[execute]": {
+      "source_node_id": "ImageEventNode_2cb76146",
+      "outlet_port_id": "frame_ready",
+      "sink_node_id": "SegmentationNode_09e0c64d",
+      "inlet_port_id": "execute",
+      "chain_adapter_keys": [],
+      "propagation": "eager"
+    },
+    "ImageEventNode_2cb76146[image]->SegmentationNode_09e0c64d[frame]": {
+      "source_node_id": "ImageEventNode_2cb76146",
+      "outlet_port_id": "image",
+      "sink_node_id": "SegmentationNode_09e0c64d",
+      "inlet_port_id": "frame",
+      "chain_adapter_keys": [
+        "haybale-image:adapter:ImageToRgbAdapter"
+      ],
+      "propagation": "eager"
+    },
+    "ImageEventNode_2cb76146[image]->AnnotateNode_5e8896eb[frame]": {
+      "source_node_id": "ImageEventNode_2cb76146",
+      "outlet_port_id": "image",
+      "sink_node_id": "AnnotateNode_5e8896eb",
+      "inlet_port_id": "frame",
+      "chain_adapter_keys": [
+        "haybale-image:adapter:ImageToRgbAdapter"
+      ],
+      "propagation": "eager"
+    },
+    "ImageEventNode_2cb76146[image]->ObjectDetectorNode_16498c61[frame]": {
+      "source_node_id": "ImageEventNode_2cb76146",
+      "outlet_port_id": "image",
+      "sink_node_id": "ObjectDetectorNode_16498c61",
+      "inlet_port_id": "frame",
+      "chain_adapter_keys": [
+        "haybale-image:adapter:ImageToRgbAdapter"
+      ],
+      "propagation": "eager"
+    },
+    "ImageEventNode_2cb76146[image]->PoseEstimatorNode_4cc98304[frame]": {
+      "source_node_id": "ImageEventNode_2cb76146",
+      "outlet_port_id": "image",
+      "sink_node_id": "PoseEstimatorNode_4cc98304",
+      "inlet_port_id": "frame",
+      "chain_adapter_keys": [
+        "haybale-image:adapter:ImageToRgbAdapter"
+      ],
+      "propagation": "eager"
+    },
+    "ImageEventNode_2cb76146[image]->MetadataInfoNode_d1a90bf2[carrier]": {
+      "source_node_id": "ImageEventNode_2cb76146",
+      "outlet_port_id": "image",
+      "sink_node_id": "MetadataInfoNode_d1a90bf2",
+      "inlet_port_id": "carrier",
+      "chain_adapter_keys": [],
+      "propagation": "eager"
+    }
+  },
+  "variables": {},
+  "props": {
+    "values": {},
+    "promoted": {}
+  },
+  "subgraphs": {}
+}
